@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1131: Harpoon Inclinometer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Start Screen -->
+    <section id="start-screen" class="start-screen" aria-labelledby="game-title">
+      <div class="start-card">
+        <header class="start-header">
+          <div class="system-tag">HARPOON RIG // UNIT G1131</div>
+          <h1 id="game-title" class="game-title">G1131: Harpoon Inclinometer</h1>
+          <p class="objective-text">
+            Guide a cargo sled carrying a hanging load to the destination while keeping the load balanced.
+          </p>
+        </header>
+
+        <div class="start-actions">
+          <button id="start-game-btn" class="btn-primary" type="button">
+            Start Game
+          </button>
+        </div>
+
+        <aside class="controls-panel" aria-labelledby="controls-heading">
+          <h2 id="controls-heading" class="controls-heading">Controls</h2>
+          <ul class="controls-list">
+            <li class="control-item">
+              <span class="control-keys">
+                <kbd>A</kbd> / <kbd>D</kbd>
+                <span class="key-or">or</span>
+                <kbd>&larr;</kbd> / <kbd>&rarr;</kbd>
+              </span>
+              <span class="control-desc">Move the sled</span>
+            </li>
+            <li class="control-item">
+              <span class="control-keys">
+                <kbd>W</kbd> / <kbd>S</kbd>
+                <span class="key-or">or</span>
+                <kbd>&uarr;</kbd> / <kbd>&darr;</kbd>
+              </span>
+              <span class="control-desc">Adjust the winch</span>
+            </li>
+            <li class="control-item">
+              <span class="control-keys">
+                <kbd>Space</kbd>
+              </span>
+              <span class="control-desc">Pause or resume</span>
+            </li>
+            <li class="control-item">
+              <span class="control-keys">
+                <kbd>R</kbd>
+              </span>
+              <span class="control-desc">Restart the current level</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="game-screen is-hidden" aria-label="Game Screen">
+      <header class="hud-bar" aria-label="Flight and Load Telemetry HUD">
+        <div class="hud-brand">
+          <div class="hud-brand-row">
+            <span class="hud-code">G1131</span>
+            <span class="hud-name">Harpoon Inclinometer</span>
+          </div>
+          <span id="hud-objective" class="hud-objective">Goal: Reach the dock within &plusmn;15&deg; tilt</span>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="hud-card">
+            <span class="hud-label">Level</span>
+            <span id="hud-level" class="hud-value">1</span>
+            <span id="hud-level-sub" class="hud-sub">Sky-Dock Approach</span>
+          </div>
+
+          <div class="hud-card">
+            <div class="hud-card-top">
+              <span class="hud-label">Progress</span>
+              <span id="hud-progress" class="hud-value">0%</span>
+            </div>
+            <div class="hud-meter" aria-hidden="true">
+              <div id="hud-progress-fill" class="hud-meter-fill hud-meter-progress" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="hud-card">
+            <div class="hud-card-top">
+              <span class="hud-label">Load Tilt <span class="hud-limit-tag">&plusmn;15&deg;</span></span>
+              <span id="hud-tilt" class="hud-value">0.0&deg;</span>
+            </div>
+            <span id="hud-tilt-status" class="hud-sub hud-status-ok">Balanced (Limit &plusmn;15&deg;)</span>
+            <div class="hud-meter" aria-hidden="true">
+              <div id="hud-tilt-risk-fill" class="hud-meter-fill hud-meter-risk" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="hud-card">
+            <div class="hud-card-top">
+              <span class="hud-label">Cable Tension</span>
+              <span id="hud-tension" class="hud-value">42%</span>
+            </div>
+            <span id="hud-tension-status" class="hud-sub hud-status-ok">Nominal</span>
+            <div class="hud-meter" aria-hidden="true">
+              <div id="hud-tension-fill" class="hud-meter-fill hud-meter-tension" style="width: 42%;"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="canvas-stage">
+        <div class="canvas-frame">
+          <canvas
+            id="game-canvas"
+            width="1280"
+            height="680"
+            aria-label="G1131 Harpoon Inclinometer playable game canvas"
+          ></canvas>
+          <div id="canvas-banner" class="canvas-banner is-hidden" role="status" aria-live="polite"></div>
+
+          <div id="pause-overlay" class="pause-overlay is-hidden" role="status" aria-live="polite">
+            <div class="pause-badge">PAUSED</div>
+            <p class="pause-hint">Press <kbd>Space</kbd> to resume or <kbd>R</kbd> to reset</p>
+          </div>
+
+          <div id="win-overlay" class="result-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+            <div class="result-card result-card-win">
+              <span id="win-tag" class="result-tag result-tag-win">DOCKING COMPLETE</span>
+              <h2 id="win-title" class="result-title">Level 1 Complete</h2>
+              <p id="win-desc" class="result-desc">
+                Cargo safely delivered and balanced at the Destination Dock.
+              </p>
+              <div class="result-stats">
+                <div class="result-stat">
+                  <span class="result-stat-label">Final Tilt</span>
+                  <span id="win-final-tilt" class="result-stat-value">0.0&deg;</span>
+                </div>
+                <div class="result-stat">
+                  <span class="result-stat-label">Cable Tension</span>
+                  <span id="win-final-tension" class="result-stat-value">42%</span>
+                </div>
+              </div>
+              <div class="result-actions">
+                <button id="continue-btn" class="btn-primary" type="button">Continue</button>
+                <button id="restart-win-btn" class="btn-secondary" type="button">Restart Level</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="lose-overlay" class="result-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="lose-title">
+            <div class="result-card result-card-lose">
+              <span id="lose-tag" class="result-tag result-tag-lose">CARGO UNSTABLE</span>
+              <h2 id="lose-title" class="result-title">Docking Failed</h2>
+              <p id="lose-reason" class="result-desc">
+                The hanging load tilted beyond the &plusmn;15&deg; safe limit for too long.
+              </p>
+              <div class="result-stats">
+                <div class="result-stat">
+                  <span class="result-stat-label">Route Progress</span>
+                  <span id="lose-final-progress" class="result-stat-value">0%</span>
+                </div>
+                <div class="result-stat">
+                  <span id="lose-final-metric-label" class="result-stat-label">Load Tilt</span>
+                  <span id="lose-final-metric-value" class="result-stat-value">0.0&deg;</span>
+                </div>
+              </div>
+              <div class="result-actions">
+                <button id="restart-lose-btn" class="btn-primary" type="button">Restart Level</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
