@@ -1,44 +1,35 @@
-\# Harpoon Inclinometer
+# G1131 – Harpoon Inclinometer
 
+## About the Game
+Harpoon Inclinometer is a 2D browser-based game developed using HTML, CSS, and JavaScript. It challenges players to control inclination and tension through interactive gameplay.
 
+## Game Objective
+The objective is to carefully manage the harpoon's angle and tension to reach the required target values.
 
-\## About the Game
+## Key Features
+- Interactive 2D gameplay
+- Angle and inclination control
+- Tension management
+- Target-based challenges
+- Real-time gameplay feedback
+- Browser-based experience
 
+## Technologies Used
+- HTML5
+- CSS3
+- JavaScript
 
+## How to Run
+1. Download or clone this repository.
+2. Open the project folder.
+3. Open `index.html` in a web browser.
+4. Start playing!
 
-Harpoon Inclinometer is a 2D game project developed as part of a collection of browser-based games.
+## Project Structure
+- `index.html` – Game page structure
+- `style.css` – Visual styling
+- `script.js` – Game functionality
 
-
-
-\## Project Files
-
-
-
-\- `index.html` - Game structure
-
-\- `style.css` - Game styling
-
-\- `game.js` - Game logic
-
-
-
-\## How to Play
-
-
-
-1\. Download or clone this repository.
-
-2\. Open the project folder.
-
-3\. Open `index.html` in your web browser.
-
-4\. Start playing!
-
-
-
-\## Author
-
-
-
-Karthika Palanisamy
+## Project
+G1131 – Harpoon Inclinometer
 
