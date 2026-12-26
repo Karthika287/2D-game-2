@@ -303,6 +303,7 @@ kbd {
   border-radius: 8px;
   background: var(--bg-panel-elevated);
   border: 1px solid var(--border-subtle);
+  box-shadow: 0 3px 10px rgba(4, 10, 18, 0.18);
 }
 
 .hud-card-top {
