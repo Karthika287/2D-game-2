@@ -32,4 +32,7 @@ The objective is to carefully manage the harpoon's angle and tension to reach th
 
 ## Project
 G1131 – Harpoon Inclinometer
+## Controls
+Use the controls displayed in the game to adjust the harpoon's inclination and tension.
 
+Follow the on-screen instructions to reach the target angle and maintain the required tension.
