@@ -50,3 +50,10 @@ Follow the on-screen instructions to reach the target angle and maintain the req
 - Target tracking
 - Simple and engaging interface
 - Two-stage gameplay experience
+
+## Development Technologies
+
+- HTML5 for page structure.
+- CSS3 for styling and layout.
+- JavaScript for game interactions.
+- Browser technologies for rendering and execution.
