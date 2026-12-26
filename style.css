@@ -608,6 +608,7 @@ kbd {
   transform: translateY(-1px);
   background: #233b57;
   border-color: var(--accent-cyan);
+  box-shadow: 0 6px 16px rgba(4, 10, 18, 0.25);
 }
 
 .btn-secondary:active {
