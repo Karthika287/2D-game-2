@@ -42,3 +42,11 @@ Follow the on-screen instructions to reach the target angle and maintain the req
 - Maintain the required tension level.
 - Monitor the displayed measurements.
 - Reach the target values to complete the challenge.
+
+## Key Features
+- Harpoon angle adjustment
+- Interactive tension control
+- Measurement-based challenges
+- Target tracking
+- Simple and engaging interface
+- Two-stage gameplay experience
